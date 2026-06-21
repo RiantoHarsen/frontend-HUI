@@ -50,7 +50,9 @@ export const useAuthStore = create(
         try {
           const { data } = await authApi.me()
           set({ user: data })
-        } catch (_) { get().logout() }
+        } catch (err) {
+          console.log('FETCH ME ERROR:', err.response?.data || err)
+        }
       },
 
       updateUser: (user) => set({ user }),
