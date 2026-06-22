@@ -18,9 +18,19 @@ import UsersPage from './pages/users/UsersPage'
 import StaffDashboardPage from './pages/staff/StaffDashboardPage'
 
 function PrivateRoute({ children, roles }) {
-  const { isAuthenticated, user } = useAuthStore()
-  if (!isAuthenticated()) return <Navigate to="/login" replace />
-  if (roles && !roles.includes(user?.role)) return <Navigate to="/dashboard" replace />
+  const { isAuthenticated, user, token } = useAuthStore()
+
+  console.log('TOKEN =', token)
+  console.log('AUTH =', isAuthenticated())
+
+  if (!isAuthenticated()) {
+    console.log('REDIRECT LOGIN')
+    return <Navigate to="/login" replace />
+  }
+
+  if (roles && !roles.includes(user?.role))
+    return <Navigate to="/dashboard" replace />
+
   return children
 }
 
